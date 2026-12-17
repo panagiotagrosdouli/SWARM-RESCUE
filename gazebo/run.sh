@@ -12,6 +12,8 @@ stop(){ bounded_stop "$recorder" recorder || true; bounded_stop "$bag" bag || tr
 trap stop EXIT
 launch(){ local name="$1";shift;"$@" >"$out/$name.log" 2>&1 & pids+=("$!"); }
 launch openbox openbox
+for i in $(seq 1 15);do wmctrl -m >"$out/window_manager.txt" 2>&1 && break; sleep 1;done
+wmctrl -m || { cat "$out/openbox.log";exit 1; }
 python3 gazebo/prepare_world.py "$out/world.sdf"
 launch gazebo gz sim -r "$out/world.sdf"
 n=$(python3 -c 'import json;print(json.load(open("gazebo/demo_config.json"))["robots"])')
@@ -31,13 +33,13 @@ for i in $(seq 1 70);do
  [[ -n "$gzwin" && -n "$rvwin" && "$gzwin" != "$rvwin" ]] && break
  sleep 1
 done
-[[ -n "$gzwin" && -n "$rvwin" && "$gzwin" != "$rvwin" ]] || { cat "$out/windows.txt";exit 1; }
+[[ -n "$gzwin" && -n "$rvwin" && "$gzwin" != "$rvwin" ]] || { cat "$out/windows.txt";for log in gazebo rviz bridge openbox;do tail -30 "$out/$log.log";done;exit 1; }
 for w in "$gzwin" "$rvwin";do wmctrl -i -r "$w" -b remove,maximized_vert,maximized_horz || true;done
 wmctrl -i -r "$gzwin" -e 0,0,0,790,850
 wmctrl -i -r "$rvwin" -e 0,800,0,790,850
 interruptible ffmpeg -nostdin -hide_banner -loglevel warning -y -f x11grab -framerate 10 -video_size 1600x900 -i "$DISPLAY" -c:v libx264 -preset ultrafast -crf 25 -threads 2 -pix_fmt yuv420p "$out/capture.mkv" >"$out/ffmpeg.log" 2>&1 & recorder=$!
 interruptible ros2 bag record -o "$out/bag" "${topics[@]}" >"$out/bag.log" 2>&1 & bag=$!
-timeout 210 python3 gazebo/mission.py
+timeout 260 python3 gazebo/mission.py
 sleep 2
 stop;trap - EXIT
 ffmpeg -v error -y -i "$out/capture.mkv" -c copy -movflags +faststart "$out/mission.mp4"

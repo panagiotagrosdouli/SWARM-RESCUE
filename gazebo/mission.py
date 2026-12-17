@@ -1,6 +1,7 @@
 """Native Gazebo closed-loop commissioning; RViz markers show received ROS telemetry."""
 import json,math,time,os
 from pathlib import Path
+from acceptance import evaluate_waypoints
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
@@ -18,7 +19,7 @@ def wrap(a):return math.atan2(math.sin(a),math.cos(a))
 class Demo(Node):
     def __init__(self):
         super().__init__(PKG+"_native_mission")
-        self.pose={};self.truth={};self.count=[0]*N;self.gt_count=[0]*N;self.commands=[];self.trace=[];self.hist=[[] for _ in range(N)]
+        self.pose={};self.truth={};self.count=[0]*N;self.gt_count=[0]*N;self.odom_at={};self.truth_at={};self.commands=[];self.waypoints=[];self.trace=[];self.hist=[[] for _ in range(N)]
         self.pubs=[];self.paths=[]
         for i in range(N):
             self.pubs.append(self.create_publisher(Twist,f"/bot{i}/cmd_vel",10))
@@ -30,11 +31,11 @@ class Demo(Node):
     def odom(self,i,m):
         p=m.pose.pose.position;q=m.pose.pose.orientation
         self.pose[i]=(p.x+START[i][0],p.y+START[i][1],math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z)))
-        self.count[i]+=1
+        self.count[i]+=1;self.odom_at[i]=time.monotonic()
     def gt(self,i,m):
         for t in m.transforms:
             if t.child_frame_id.split("::")[-1].split("/")[-1]==f"bot{i}":
-                p=t.transform.translation;self.truth[i]=(p.x,p.y);self.gt_count[i]+=1
+                p=t.transform.translation;self.truth[i]=(p.x,p.y);self.gt_count[i]+=1;self.truth_at[i]=time.monotonic()
     def cmd(self,i,v=0.,w=0.):
         m=Twist();m.linear.x=float(v);m.angular.z=float(w);self.pubs[i].publish(m)
     def update(self,label,goals):
@@ -53,17 +54,29 @@ class Demo(Node):
         m=Marker();m.header.frame_id="world";m.header.stamp=stamp;m.ns="status";m.id=0;m.type=Marker.TEXT_VIEW_FACING;m.action=Marker.ADD;m.pose.position.x=.5;m.pose.position.y=-.7;m.pose.position.z=.5;m.pose.orientation.w=1.;m.scale.z=.18;m.color.r=m.color.g=m.color.b=m.color.a=1.;m.text=label;markers.markers.append(m);self.mark.publish(markers)
         s=String();s.data=label;self.status.publish(s)
         self.trace.append({"time":time.monotonic(),"label":label,"truth":dict(self.truth),"odom":dict(self.pose),"goals":goals})
-    def drive(self,goals,label,limit=25):
+    def drive(self,goals,label,limit=35):
         until=time.monotonic()+limit
         while time.monotonic()<until:
             rclpy.spin_once(self,timeout_sec=.03)
             done=True
             for i,g in goals.items():
+                if time.monotonic()-self.odom_at.get(i,0)>.6:
+                    self.cmd(i);done=False;continue
                 x,y,yaw=self.pose[i];d=math.hypot(g[0]-x,g[1]-y);angle=wrap(math.atan2(g[1]-y,g[0]-x)-yaw)
-                if d<.12:self.cmd(i);continue
-                done=False;self.cmd(i,min(.32,d*.8)*max(0.,math.cos(angle)) if abs(angle)<.65 else 0.,max(-1.3,min(1.3,angle*2)))
+                if d<.09:self.cmd(i);continue
+                done=False;self.cmd(i,min(.22,d*.8)*max(0.,math.cos(angle)) if abs(angle)<.45 else 0.,max(-.8,min(.8,angle*1.6)))
             self.update(label,goals)
-            if done:return True
+            if done:
+                baseline={i:self.gt_count[i] for i in goals}
+                until_settle=time.monotonic()+1.0
+                while time.monotonic()<until_settle:
+                    for i in goals:self.cmd(i)
+                    rclpy.spin_once(self,timeout_sec=.03)
+                    time.sleep(.02)
+                for i,g in goals.items():
+                    fresh=self.gt_count[i]>baseline[i] and time.monotonic()-self.truth_at.get(i,0)<.6
+                    self.waypoints.append({"robot":i,"label":label,"goal":g,"truth":self.truth.get(i),"fresh":fresh})
+                return True
             time.sleep(.04)
         return False
 
@@ -110,11 +123,14 @@ def main():
                     goal={0:tuple(SCALE*v for v in snap["position"])}
                     if not n.drive(goal,f"Energy {snap['energy']} | {snap['phase']}"):ok=False;break
             result["passed"]=ok and any(math.dist(first[i],n.truth[i])>.15 for i in first) if MODE!="abyss" else ok and len(n.hist[0])>20 and math.dist(first[0],n.truth[0])<.25
+        result["odometry_commissioning_passed"]=result["passed"]
+        result["waypoint_acceptance"]=evaluate_waypoints(n.waypoints,limit=.23)
+        result["passed"]=result["odometry_commissioning_passed"] and result["waypoint_acceptance"]["passed"]
         result["initial_truth"]=first;result["final_truth"]=dict(n.truth)
     except Exception as e:result["error"]=str(e)
     finally:
         for i in range(N):n.cmd(i)
-        result["odom_counts"]=n.count;result["truth_counts"]=n.gt_count;result["trace"]=n.trace
+        result["odom_counts"]=n.count;result["truth_counts"]=n.gt_count;result["trace"]=n.trace;result["waypoints"]=n.waypoints
         out=Path("results/native");out.mkdir(parents=True,exist_ok=True);(out/"mission.json").write_text(json.dumps(result,indent=2)+"\n")
         print(json.dumps({k:v for k,v in result.items() if k not in ("trace","algorithm_reply")}))
         n.destroy_node();rclpy.shutdown()

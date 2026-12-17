@@ -1,4 +1,4 @@
-name: Native Gazebo and RViz2 commissioning
+name: Native stabilized Gazebo waypoint validation
 on:
   workflow_dispatch:
   push:
@@ -16,13 +16,14 @@ jobs:
       - run: |
           apt-get update
           apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rviz2 ros-jazzy-rosbag2 xvfb xauth openbox wmctrl ffmpeg libgl1-mesa-dri mesa-vulkan-drivers
+      - run: python3 -m unittest discover -s tests -p test_waypoint_acceptance.py -v
       - name: Record actual native simulator and RViz
         shell: bash
         run: xvfb-run -a -s '-screen 0 1600x900x24' bash gazebo/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-gazebo-rviz
+          name: native-stabilized-gazebo-rviz
           path: results/native/
       - name: Publish verified capture
         shell: bash
@@ -36,9 +37,9 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git checkout -B native-media origin/main
-            mkdir -p docs/native
-            cp /tmp/native-media/* docs/native/
-            git add docs/native/
+            mkdir -p docs/native-stable
+            cp /tmp/native-media/* docs/native-stable/
+            git add docs/native-stable/
             git diff --cached --quiet && exit 0
             git commit -m "Publish actual Gazebo and RViz2 capture [skip ci]"
             if git push origin HEAD:main; then exit 0; fi
