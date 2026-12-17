@@ -28,3 +28,7 @@ Related research: [uav-sidelink-swarm](https://github.com/panagiotagrosdouli/uav
 - Report failure cases, uncertainty intervals and reproducible configuration.
 
 License: MIT.
+
+## Robustness evaluation
+
+[Phase 3 protocol](docs/PHASE3.md) · [CI results and artifacts](https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/workflows/phase3.yml).
