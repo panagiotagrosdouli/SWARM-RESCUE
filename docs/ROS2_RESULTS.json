@@ -1,0 +1,17 @@
+{
+  "scope": "Observed GitHub Actions output; DDS synthetic fixture, not physical hardware",
+  "run": "https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/runs/50032063771",
+  "job": 154232123341,
+  "tests_passed": 11,
+  "valid_request_passed": true,
+  "invalid_request_rejected": true,
+  "valid_result": {
+    "coverage": 0.9803921568627451,
+    "targets_found": 5,
+    "messages": 56,
+    "blocked_moves": 1,
+    "collision_events": 0,
+    "ticks": 30
+  },
+  "benchmark_run": "https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/runs/50030979410"
+}
