@@ -1,0 +1,333 @@
+{
+  "run": "https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/runs/50034311219",
+  "job": 154239830527,
+  "source": "observed completed GitHub Actions job output",
+  "analysis": {
+    "scope": "paired synthetic seed-level percentile bootstrap; marginal intervals without multiplicity adjustment",
+    "baseline": "gossip",
+    "candidate": "coordinated",
+    "draws": 4000,
+    "groups": {
+      "0.0": {
+        "coverage": {
+          "n": 30,
+          "mean_difference": -0.003669724770642202,
+          "ci95": [
+            -0.011009174311926606,
+            0
+          ],
+          "positive": 0,
+          "negative": 1,
+          "ties": 29,
+          "baseline_mean": 1,
+          "candidate_mean": 0.9963302752293578
+        },
+        "targets_found": {
+          "n": 30,
+          "mean_difference": -0.03333333333333333,
+          "ci95": [
+            -0.1,
+            0
+          ],
+          "positive": 0,
+          "negative": 1,
+          "ties": 29,
+          "baseline_mean": 5,
+          "candidate_mean": 4.966666666666667
+        },
+        "messages": {
+          "n": 30,
+          "mean_difference": -34.06666666666667,
+          "ci95": [
+            -63.8,
+            -7.798333333333327
+          ],
+          "positive": 9,
+          "negative": 20,
+          "ties": 1,
+          "baseline_mean": 378.8,
+          "candidate_mean": 344.73333333333335
+        },
+        "blocked_moves": {
+          "n": 30,
+          "mean_difference": 0.03333333333333333,
+          "ci95": [
+            -1.7,
+            2.966666666666667
+          ],
+          "positive": 3,
+          "negative": 19,
+          "ties": 8,
+          "baseline_mean": 2.6,
+          "candidate_mean": 2.6333333333333333
+        },
+        "collision_events": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 0,
+          "candidate_mean": 0
+        },
+        "ticks": {
+          "n": 30,
+          "mean_difference": -0.5666666666666667,
+          "ci95": [
+            -3.533333333333333,
+            3.4341666666666697
+          ],
+          "positive": 8,
+          "negative": 14,
+          "ties": 8,
+          "baseline_mean": 50.9,
+          "candidate_mean": 50.333333333333336
+        }
+      },
+      "0.4": {
+        "coverage": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 1,
+          "candidate_mean": 1
+        },
+        "targets_found": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 5,
+          "candidate_mean": 5
+        },
+        "messages": {
+          "n": 30,
+          "mean_difference": 0.6666666666666666,
+          "ci95": [
+            -5.733333333333333,
+            6.601666666666673
+          ],
+          "positive": 11,
+          "negative": 10,
+          "ties": 9,
+          "baseline_mean": 121.26666666666667,
+          "candidate_mean": 121.93333333333334
+        },
+        "blocked_moves": {
+          "n": 30,
+          "mean_difference": 0.16666666666666666,
+          "ci95": [
+            -0.43333333333333335,
+            0.7666666666666667
+          ],
+          "positive": 10,
+          "negative": 7,
+          "ties": 13,
+          "baseline_mean": 2.466666666666667,
+          "candidate_mean": 2.6333333333333333
+        },
+        "collision_events": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 0,
+          "candidate_mean": 0
+        },
+        "ticks": {
+          "n": 30,
+          "mean_difference": 0.4,
+          "ci95": [
+            -0.8666666666666667,
+            1.7333333333333334
+          ],
+          "positive": 10,
+          "negative": 8,
+          "ties": 12,
+          "baseline_mean": 50.86666666666667,
+          "candidate_mean": 51.266666666666666
+        }
+      },
+      "0.8": {
+        "coverage": {
+          "n": 30,
+          "mean_difference": 0.000021367521367521293,
+          "ci95": [
+            -0.0025000000000000022,
+            0.0025641025641025663
+          ],
+          "positive": 1,
+          "negative": 1,
+          "ties": 28,
+          "baseline_mean": 0.9973642124084602,
+          "candidate_mean": 0.9973855799298277
+        },
+        "targets_found": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 5,
+          "candidate_mean": 5
+        },
+        "messages": {
+          "n": 30,
+          "mean_difference": 0.2,
+          "ci95": [
+            -0.9333333333333333,
+            1.6
+          ],
+          "positive": 3,
+          "negative": 4,
+          "ties": 23,
+          "baseline_mean": 17.733333333333334,
+          "candidate_mean": 17.933333333333334
+        },
+        "blocked_moves": {
+          "n": 30,
+          "mean_difference": -0.2,
+          "ci95": [
+            -0.6,
+            0.16666666666666666
+          ],
+          "positive": 1,
+          "negative": 4,
+          "ties": 25,
+          "baseline_mean": 3.1333333333333333,
+          "candidate_mean": 2.933333333333333
+        },
+        "collision_events": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 0,
+          "candidate_mean": 0
+        },
+        "ticks": {
+          "n": 30,
+          "mean_difference": -0.3333333333333333,
+          "ci95": [
+            -2.3333333333333335,
+            1.3666666666666667
+          ],
+          "positive": 2,
+          "negative": 3,
+          "ties": 25,
+          "baseline_mean": 79.43333333333334,
+          "candidate_mean": 79.1
+        }
+      },
+      "1.0": {
+        "coverage": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 0.9731873280392676,
+          "candidate_mean": 0.9731873280392676
+        },
+        "targets_found": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 4.833333333333333,
+          "candidate_mean": 4.833333333333333
+        },
+        "messages": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 0,
+          "candidate_mean": 0
+        },
+        "blocked_moves": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 2.7,
+          "candidate_mean": 2.7
+        },
+        "collision_events": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 0,
+          "candidate_mean": 0
+        },
+        "ticks": {
+          "n": 30,
+          "mean_difference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "positive": 0,
+          "negative": 0,
+          "ties": 30,
+          "baseline_mean": 92.73333333333333,
+          "candidate_mean": 92.73333333333333
+        }
+      }
+    }
+  }
+}
