@@ -1,0 +1,59 @@
+name: ROS 2 recorded algorithm demo
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'swarm_rescue/**'
+      - 'tools/ros_video.py'
+      - 'tools/render_video.py'
+      - '.github/workflows/ros-video.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ros-video-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/workspace" -w /workspace ros:jazzy-ros-base bash -c 'source /opt/ros/jazzy/setup.bash && python3 tools/ros_video.py'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install matplotlib==3.10.8
+      - run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python tools/render_video.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ros2-video-demo
+          path: |
+            results/demo/demo.mp4
+            results/demo/preview.png
+            results/demo/telemetry.json
+            results/demo/video_metadata.json
+            results/demo/SHA256SUMS
+      - name: Publish verified media to repository
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -e
+          mkdir -p /tmp/ros-media
+          cp results/demo/{demo.mp4,preview.png,telemetry.json,video_metadata.json,SHA256SUMS} /tmp/ros-media/
+          printf 'Source commit: %s\nWorkflow run: https://github.com/%s/actions/runs/%s\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > /tmp/ros-media/provenance.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B media-publication origin/main
+            mkdir -p docs/demo
+            cp /tmp/ros-media/* docs/demo/
+            git add docs/demo/
+            git diff --cached --quiet && exit 0
+            git commit -m "Publish recorded ROS 2 algorithm demo [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

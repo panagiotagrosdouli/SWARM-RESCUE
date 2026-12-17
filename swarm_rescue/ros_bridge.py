@@ -12,7 +12,7 @@ def evaluate(payload):
     size=integer(payload["size"],2,20)
     agents=integer(payload["agents"],1,size)
     dropout=number(payload["dropout"])
-    return trial(seed,steps,size,agents,dropout,payload["policy"])
+    return trial(seed,steps,size,agents,dropout,payload["policy"],include_trace=payload.get("trace") is True)
 
 def respond(raw):
     ident=None

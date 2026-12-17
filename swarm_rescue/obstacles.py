@@ -22,7 +22,7 @@ def paths(start,size,free,blocked):
                 prev[n]=p;dist[n]=dist[p]+1;q.append(n)
     return prev,dist
 
-def trial(seed,steps=100,size=12,agents=4,dropout=.4,policy="coordinated",free_cells=None,starts=None):
+def trial(seed,steps=100,size=12,agents=4,dropout=.4,policy="coordinated",free_cells=None,starts=None,include_trace=False):
     if size<2 or not 1<=agents<=size or steps<1 or not 0<=dropout<=1 or policy not in ("independent","gossip","coordinated"):
         raise ValueError("invalid scenario")
     free=world(seed,size) if free_cells is None else set(free_cells)
@@ -34,6 +34,10 @@ def trial(seed,steps=100,size=12,agents=4,dropout=.4,policy="coordinated",free_c
     pos=[(i,0) for i in range(agents)] if starts is None else list(starts)
     if len(pos)!=agents or len(set(pos))!=agents or not set(pos)<=free:raise ValueError('invalid starts')
     memories=[{p} for p in pos];seen=set(pos);blocked_moves=messages=0;collisions=0;ticks=0
+    trace=[]
+    def snapshot():
+        if include_trace:trace.append({"tick":ticks,"positions":list(pos),"visited":sorted(seen),"messages":messages})
+    snapshot()
     for t,online in enumerate(schedule):
         groups=components(pos,online,5) if policy!="independent" else [[i] for i in range(agents)]
         proposals=list(pos)
@@ -59,9 +63,12 @@ def trial(seed,steps=100,size=12,agents=4,dropout=.4,policy="coordinated",free_c
             if p in occupied: blocked_moves+=1;continue
             occupied.remove(pos[i]);occupied.add(p);pos[i]=p;seen.add(p);memories[i].add(p)
         collisions+=len(pos)-len(set(pos));ticks=t+1
+        snapshot()
         if seen==free: break
-    return {"coverage":len(seen)/len(free),"targets_found":len(seen&targets),"messages":messages,
+    result={"coverage":len(seen)/len(free),"targets_found":len(seen&targets),"messages":messages,
             "blocked_moves":blocked_moves,"collision_events":collisions,"ticks":ticks}
+    if include_trace:result.update(trace=trace,free_cells=sorted(free),targets=sorted(targets))
+    return result
 
 def benchmark(seeds=30,steps=100):
     if seeds<1: raise ValueError("positive seed count required")
