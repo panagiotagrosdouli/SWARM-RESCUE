@@ -1,0 +1,26 @@
+
+Files:             bag_0.mcap
+Bag size:          48.6 MiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          54.040669502s
+Start:             Dec 17 2026 11:15:22.845548078 (1797506122.845548078)
+End:               Dec 17 2026 11:16:16.886217580 (1797506176.886217580)
+Messages:          39464
+Topic information: Topic: /bot0/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 310 | Serialization Format: cdr
+                   Topic: /bot0/odom | Type: nav_msgs/msg/Odometry | Count: 1445 | Serialization Format: cdr
+                   Topic: /bot0/path | Type: nav_msgs/msg/Path | Count: 1037 | Serialization Format: cdr
+                   Topic: /bot1/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 320 | Serialization Format: cdr
+                   Topic: /bot1/odom | Type: nav_msgs/msg/Odometry | Count: 1445 | Serialization Format: cdr
+                   Topic: /bot1/path | Type: nav_msgs/msg/Path | Count: 1037 | Serialization Format: cdr
+                   Topic: /bot2/cmd_vel | Type: geometry_msgs/msg/Twist | Count: 410 | Serialization Format: cdr
+                   Topic: /bot2/odom | Type: nav_msgs/msg/Odometry | Count: 1445 | Serialization Format: cdr
+                   Topic: /bot2/path | Type: nav_msgs/msg/Path | Count: 1037 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 24569 | Serialization Format: cdr
+                   Topic: /demo/markers | Type: visualization_msgs/msg/MarkerArray | Count: 1037 | Serialization Format: cdr
+                   Topic: /demo/status | Type: std_msgs/msg/String | Count: 1037 | Serialization Format: cdr
+                   Topic: /model/bot0/pose | Type: tf2_msgs/msg/TFMessage | Count: 1445 | Serialization Format: cdr
+                   Topic: /model/bot1/pose | Type: tf2_msgs/msg/TFMessage | Count: 1445 | Serialization Format: cdr
+                   Topic: /model/bot2/pose | Type: tf2_msgs/msg/TFMessage | Count: 1445 | Serialization Format: cdr
+Service:           0
+Service information: 
