@@ -1,0 +1,17 @@
+name: ROS 2 Jazzy transport smoke
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/workspace" -w /workspace ros:jazzy-ros-base bash -c 'source /opt/ros/jazzy/setup.bash && python3 -m unittest discover -s tests -v && python3 tools/ros_smoke.py'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ros2-smoke
+          path: results/ros-smoke.json

@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "steps": 30,
+  "size": 8,
+  "agents": 3,
+  "dropout": 0.4,
+  "policy": "coordinated"
+}
