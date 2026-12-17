@@ -25,14 +25,14 @@ launch bridge ros2 run ros_gz_bridge parameter_bridge "${args[@]}"
 launch rviz rviz2 -d gazebo/demo.rviz
 gzwin="";rvwin=""
 for i in $(seq 1 70);do
- wmctrl -lp >"$out/windows.txt"
+ wmctrl -lp >"$out/windows.txt" 2>/dev/null || true
  rvwin="$(awk 'tolower($0) ~ /rviz/ {print $1;exit}' "$out/windows.txt")"
  gzwin="$(awk 'tolower($0) !~ /rviz/ && tolower($0) ~ /gazebo sim|gz sim/ {print $1;exit}' "$out/windows.txt")"
  [[ -n "$gzwin" && -n "$rvwin" && "$gzwin" != "$rvwin" ]] && break
  sleep 1
 done
 [[ -n "$gzwin" && -n "$rvwin" && "$gzwin" != "$rvwin" ]] || { cat "$out/windows.txt";exit 1; }
-for w in "$gzwin" "$rvwin";do wmctrl -i -r "$w" -b remove,maximized_vert,maximized_horz;done
+for w in "$gzwin" "$rvwin";do wmctrl -i -r "$w" -b remove,maximized_vert,maximized_horz || true;done
 wmctrl -i -r "$gzwin" -e 0,0,0,790,850
 wmctrl -i -r "$rvwin" -e 0,800,0,790,850
 interruptible ffmpeg -nostdin -hide_banner -loglevel warning -y -f x11grab -framerate 10 -video_size 1600x900 -i "$DISPLAY" -c:v libx264 -preset ultrafast -crf 25 -threads 2 -pix_fmt yuv420p "$out/capture.mkv" >"$out/ffmpeg.log" 2>&1 & recorder=$!
