@@ -1,0 +1,29 @@
+{
+  "scope": "Single synthetic pilot run; not hardware or external validation",
+  "source": "GitHub Actions Python 3.12 job log",
+  "run_url": "https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/runs/50025793279",
+  "evaluated_commit": "0c638d6b873d8dab9747a69e43ac3bf54875cce4",
+  "seed": 42,
+  "steps": 100,
+  "unit_tests": {
+    "passed": 3,
+    "total": 3
+  },
+  "metrics": {
+    "independent": {
+      "coverage": 1,
+      "unique_cells": 144,
+      "revisits": 260,
+      "targets_found": 5,
+      "exchanges": 0
+    },
+    "cooperative": {
+      "coverage": 0.9375,
+      "unique_cells": 135,
+      "revisits": 269,
+      "targets_found": 5,
+      "exchanges": 81
+    }
+  },
+  "interpretation": "Cooperative policy had lower coverage in this run; retain negative outcome."
+}
