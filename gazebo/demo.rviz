@@ -1,0 +1,42 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Live robot and target
+      Enabled: true
+      Topic:
+        Value: /demo/markers
+    - Class: rviz_default_plugins/Path
+      Name: Robot 1 measured trajectory
+      Enabled: true
+      Topic:
+        Value: /bot0/path
+    - Class: rviz_default_plugins/Path
+      Name: Robot 2 measured trajectory
+      Enabled: true
+      Topic:
+        Value: /bot1/path
+    - Class: rviz_default_plugins/Path
+      Name: Robot 3 measured trajectory
+      Enabled: true
+      Topic:
+        Value: /bot2/path
+  Global Options:
+    Fixed Frame: world
+    Background Color: 35; 42; 55
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 85
+      X: 1.5
+      Y: 0.5
+Window Geometry:
+  Width: 790
+  Height: 850

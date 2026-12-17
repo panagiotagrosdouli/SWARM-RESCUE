@@ -1,0 +1,46 @@
+name: Native Gazebo and RViz2 commissioning
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['gazebo/**','.github/workflows/native-demo.yml']
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rviz2 ros-jazzy-rosbag2 xvfb xauth openbox wmctrl ffmpeg libgl1-mesa-dri mesa-vulkan-drivers
+      - name: Record actual native simulator and RViz
+        shell: bash
+        run: xvfb-run -a -s '-screen 0 1600x900x24' bash gazebo/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-gazebo-rviz
+          path: results/native/
+      - name: Publish verified capture
+        shell: bash
+        run: |
+          mkdir -p /tmp/native-media
+          cp results/native/{mission.mp4,mission.json,preview.png,video_metadata.json,bag_info.txt,SHA256SUMS} /tmp/native-media/
+          printf 'Source commit: %s\nWorkflow: https://github.com/%s/actions/runs/%s\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > /tmp/native-media/provenance.txt
+          git config --global --add safe.directory "$PWD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B native-media origin/main
+            mkdir -p docs/native
+            cp /tmp/native-media/* docs/native/
+            git add docs/native/
+            git diff --cached --quiet && exit 0
+            git commit -m "Publish actual Gazebo and RViz2 capture [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

@@ -1,0 +1,32 @@
+{
+  "n": "SWARM-RESCUE",
+  "p": "swarm_rescue",
+  "title": "SWARM-RESCUE",
+  "mode": "swarm",
+  "robots": 3,
+  "starts": [
+    [
+      0,
+      0
+    ],
+    [
+      0.65,
+      0
+    ],
+    [
+      1.3,
+      0
+    ]
+  ],
+  "payload": {
+    "seed": 42,
+    "steps": 30,
+    "size": 8,
+    "agents": 3,
+    "dropout": 0.4,
+    "policy": "coordinated",
+    "trace": true
+  },
+  "scope": "Three separate Gazebo differential-drive robots follow the first six exploration ticks of the existing cooperative planner, sequentially to limit physical collision risk. Known grid, abstract communication schedule, no UAV or full mission success claim.",
+  "package": "swarm_rescue"
+}
