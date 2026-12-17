@@ -1,0 +1,91 @@
+{
+  "run": "https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/runs/50036341538",
+  "job": 154246829233,
+  "source": "observed completed GitHub Actions job summary; full data and provenance in workflow artifact",
+  "result": {
+    "scope": "external MovingAI maps; synthetic starts, targets and communication, not official MAPF tasks or robot trials",
+    "rows": [
+      {
+        "map": "maze-32-32-2",
+        "url": "https://movingai.com/benchmarks/mapf/maze-32-32-2.map.zip",
+        "sha256": "5c549328775ce530072cb05eda8f9010235a7e29294806d6aebb0ad667479cd3",
+        "free_cells": 666,
+        "evaluated_component": 666,
+        "summary": {
+          "independent": {
+            "coverage": 0.531981981981982,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 2.3
+          },
+          "gossip": {
+            "coverage": 0.6015015015015015,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 2.6
+          },
+          "coordinated": {
+            "coverage": 0.6091591591591592,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 2.8
+          }
+        }
+      },
+      {
+        "map": "maze-32-32-4",
+        "url": "https://movingai.com/benchmarks/mapf/maze-32-32-4.map.zip",
+        "sha256": "7ff67aa59f71933b8cf2605e12631b8a28d9ebcfb9b941de3afdc7dce3123fee",
+        "free_cells": 790,
+        "evaluated_component": 790,
+        "summary": {
+          "independent": {
+            "coverage": 0.45734177215189875,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 2.4
+          },
+          "gossip": {
+            "coverage": 0.5263291139240507,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 2.1
+          },
+          "coordinated": {
+            "coverage": 0.5310126582278482,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 2.1
+          }
+        }
+      },
+      {
+        "map": "random-32-32-10",
+        "url": "https://movingai.com/benchmarks/mapf/random-32-32-10.map.zip",
+        "sha256": "4240fddfa77d88b72ce779e02acf46a5ff056a3b04af5a4e35f7bc86cdfba3ec",
+        "free_cells": 922,
+        "evaluated_component": 922,
+        "summary": {
+          "independent": {
+            "coverage": 0.5074837310195228,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 3.4
+          },
+          "gossip": {
+            "coverage": 0.555531453362256,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 3.3
+          },
+          "coordinated": {
+            "coverage": 0.5550976138828634,
+            "collision_events": 0,
+            "ticks": 150,
+            "targets_found": 3.3
+          }
+        }
+      }
+    ]
+  }
+}
