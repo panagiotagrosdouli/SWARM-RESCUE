@@ -2,9 +2,9 @@
 
 **Native Gazebo / RViz2:** [Commissioning protocol](docs/NATIVE_DEMO.md) · [Native CI and recording](https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/workflows/native-demo.yml). Native evidence and mission outcome must be verified before claiming success.
 
-## ROS 2 video demo
+## Earlier ROS 2 algorithm visualization (not Gazebo footage)
 
-[![Recorded algorithm demo](docs/demo/preview.png)](docs/demo/demo.mp4)
+[Earlier algorithm visualization (MP4)](docs/demo/demo.mp4)
 
 [Watch MP4](docs/demo/demo.mp4) · [Video and telemetry](docs/demo/README.md) · [CI recording](https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/workflows/ros-video.yml). Visualization of executed DDS trajectory responses, not physical robot footage.
 
