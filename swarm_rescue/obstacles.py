@@ -22,15 +22,17 @@ def paths(start,size,free,blocked):
                 prev[n]=p;dist[n]=dist[p]+1;q.append(n)
     return prev,dist
 
-def trial(seed,steps=100,size=12,agents=4,dropout=.4,policy="coordinated"):
+def trial(seed,steps=100,size=12,agents=4,dropout=.4,policy="coordinated",free_cells=None,starts=None):
     if size<2 or not 1<=agents<=size or steps<1 or not 0<=dropout<=1 or policy not in ("independent","gossip","coordinated"):
         raise ValueError("invalid scenario")
-    free=world(seed,size)
+    free=world(seed,size) if free_cells is None else set(free_cells)
+    if len(free)<agents:raise ValueError('not enough traversable cells')
     rng=random.Random(seed+1)
     schedule=[[rng.random()>=dropout for _ in range(agents)] for _ in range(steps)]
     priorities=[{p:rng.random() for p in sorted(free)} for _ in range(agents)]
     targets=set(rng.sample(sorted(free),min(5,len(free))))
-    pos=[(i,0) for i in range(agents)]
+    pos=[(i,0) for i in range(agents)] if starts is None else list(starts)
+    if len(pos)!=agents or len(set(pos))!=agents or not set(pos)<=free:raise ValueError('invalid starts')
     memories=[{p} for p in pos];seen=set(pos);blocked_moves=messages=0;collisions=0;ticks=0
     for t,online in enumerate(schedule):
         groups=components(pos,online,5) if policy!="independent" else [[i] for i in range(agents)]
