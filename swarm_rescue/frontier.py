@@ -16,12 +16,13 @@ def components(positions,online,radio_range):
         out.append(group)
     return out
 
-def routes(start,size):
+def routes(start,size,blocked=()):
+    blocked=set(blocked)
     q=deque([start]);paths={start:[start]}
     while q:
         p=q.popleft()
         for n in neighbors(p,size):
-            if n not in paths:
+            if n not in paths and n not in blocked:
                 paths[n]=paths[p]+[n];q.append(n)
     return paths
 
@@ -33,12 +34,14 @@ def explore(seed=0,steps=80,size=12,agents=4,dropout=0.4,radio_range=5,policy="c
     cells=[(x,y) for x in range(size) for y in range(size)]
     targets=set(rng.sample(cells,min(5,len(cells))))
     schedule=[[rng.random()>=dropout for _ in range(agents)] for _ in range(steps)]
+    tie_rng=random.Random(seed+100000)
+    priorities=[{p:tie_rng.random() for p in cells} for _ in range(agents)]
     positions=[(i%size,i//size) for i in range(agents)]
     memories=[{p} for p in positions]
     visited=set(positions)
     revisits=messages=blocked_moves=0
     history=[tuple(positions)]
-    for online in schedule:
+    for tick,online in enumerate(schedule):
         groups=components(positions,online,radio_range) if policy!="independent" else [[i] for i in range(agents)]
         proposals=list(positions)
         for group in groups:
@@ -48,16 +51,17 @@ def explore(seed=0,steps=80,size=12,agents=4,dropout=0.4,radio_range=5,policy="c
                 messages+=len(group)*(len(group)-1)
             reserved=set()
             for i in group:
-                paths=routes(positions[i],size)
-                options=[p for p in cells if p not in memories[i] and p not in reserved]
-                if not options: options=[p for p in cells if p not in memories[i]]
+                paths=routes(positions[i],size,set(positions)-{positions[i]})
+                options=[p for p in paths if p not in memories[i] and p not in reserved]
+                if not options: options=[p for p in paths if p not in memories[i]]
                 if not options: continue
-                goal=min(options,key=lambda p:(len(paths[p]),p))
+                goal=min(options,key=lambda p:(len(paths[p]),priorities[i][p],p))
                 if policy=="coordinated": reserved.add(goal)
                 proposals[i]=paths[goal][1]
         occupied=set(positions)
         chosen=set()
-        for i,n in enumerate(proposals):
+        for i in [(tick+j)%agents for j in range(agents)]:
+            n=proposals[i]
             if n==positions[i]: continue
             if n in occupied or n in chosen:
                 blocked_moves+=1
