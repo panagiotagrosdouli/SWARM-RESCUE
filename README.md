@@ -1,5 +1,14 @@
 # SWARM-RESCUE
 
+## Actual Gazebo + RViz2 recording
+
+[![Native Gazebo and RViz2 desktop capture](docs/native/preview.png)](docs/native/mission.mp4)
+
+**[Watch native MP4](docs/native/mission.mp4)** · [Mission telemetry](docs/native/mission.json) · [ROS bag summary](docs/native/bag_info.txt) · [Run provenance](docs/native/provenance.txt) · [SHA-256](docs/native/SHA256SUMS)
+
+ROS 2 Jazzy / Gazebo Harmonic / RViz2 · 55.5 s · 1600 × 900. Three robots moved during the six-tick commissioning sequence; odometry drift and ground-truth goal error remain, so full cooperative mission completion is not established.
+
+
 **Native Gazebo / RViz2:** [Commissioning protocol](docs/NATIVE_DEMO.md) · [Native CI and recording](https://github.com/panagiotagrosdouli/SWARM-RESCUE/actions/workflows/native-demo.yml). Native evidence and mission outcome must be verified before claiming success.
 
 ## Earlier ROS 2 algorithm visualization (not Gazebo footage)
